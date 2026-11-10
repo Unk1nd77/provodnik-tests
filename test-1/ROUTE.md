@@ -10,8 +10,8 @@
 |---|---|---|---|---|
 | 1 | Исследование | [docs/product/01-concept.md](docs/product/01-concept.md) | готово | 2026-11-10 |
 | 2 | Границы первой версии | [docs/product/02-scope.md](docs/product/02-scope.md) | готово | 2026-11-10 |
-| 3 | Технологии | docs/product/03-stack.md | в работе | — |
-| 4 | Архитектура | docs/product/04-architecture.md | ждёт | — |
+| 3 | Технологии | [docs/product/03-stack.md](docs/product/03-stack.md) | готово | 2026-11-10 |
+| 4 | Архитектура | docs/product/04-architecture.md | в работе | — |
 | 5 | Вид и ощущение | docs/product/05-design.md | ждёт | — |
 | 6 | Вехи | docs/product/06-milestones.md | ждёт | — |
 
@@ -35,6 +35,11 @@
 | Checkmate: React + Node.js + MongoDB, ~11 тыс. звёзд; страницы статуса, Telegram, почта; упомянуты команды и приглашения, модель ролей не описана | [github.com/bluewave-labs/Checkmate](https://github.com/bluewave-labs/Checkmate) | 2026-11-10 |
 | OneUptime: Apache 2.0 (кроме ee/), проекты, страницы статуса; Telegram не упомянут | [github.com/OneUptime/oneuptime](https://github.com/OneUptime/oneuptime) (по отчёту агента) | 2026-11-10 |
 | Statping-ng, Cachet — сведения из обзоров | [oneuptime.com, обзор 2026-04](https://oneuptime.com/blog/post/2026-04-14-self-hosted-status-page-comparison/view) | не проверено по первоисточнику |
+| Сервер владельца: Linux VPS 1–2 ГБ; домена пока нет | ответ владельца | 2026-11-10 |
+| pro-bing: ping без root — через `net.ipv4.ping_group_range` или `cap_net_raw` | [README pro-bing](https://github.com/prometheus-community/pro-bing) | 2026-11-10 |
+| Telegram Bot API бесплатен; ~1 сообщ./с в чат, ~30/с всего | [core.telegram.org/bots/faq](https://core.telegram.org/bots/faq) | 2026-11-10 |
+| Caddy: автоматический HTTPS (Let's Encrypt/ZeroSSL), нужны DNS A-запись и порты 80/443 | [caddyserver.com/docs/automatic-https](https://caddyserver.com/docs/automatic-https) | 2026-11-10 |
+| `modernc.org/sqlite` — чистый Go без cgo, v1.60.1 от 29.09.2026; один писатель одновременно (свойство SQLite) | [pkg.go.dev](https://pkg.go.dev/modernc.org/sqlite@v1.60.1) | 2026-11-10 |
 
 ## Риски и чем закрыты
 
@@ -61,3 +66,4 @@
 | 2026-11-10 | Знакомство, исследование, черновик концепта | — |
 | 2026-11-10 | Фаза 1 утверждена: концепт, возражения критика учтены | — |
 | 2026-11-10 | Фаза 2 утверждена: границы первой версии, критерии AC-001…006 | — |
+| 2026-11-10 | Фаза 3 утверждена: Go + SQLite + страницы с сервера + systemd/Caddy; ADR 0001–0004 | — |
