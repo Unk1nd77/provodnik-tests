@@ -1,7 +1,7 @@
 # ADR-0001: TypeScript на Node.js 24, один процесс
 
 **Date**: 2026-11-11
-**Status**: proposed
+**Status**: accepted
 **Deciders**: владелец, Проводник
 
 ## Context

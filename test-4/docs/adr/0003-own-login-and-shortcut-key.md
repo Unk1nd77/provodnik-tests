@@ -1,7 +1,7 @@
 # ADR-0003: Свой вход и личный ключ для ярлыка
 
 **Date**: 2026-11-11
-**Status**: proposed
+**Status**: accepted
 **Deciders**: владелец, Проводник
 
 ## Context

@@ -1,7 +1,7 @@
 # ADR-0005: Хостинг Fly.io; бэкап в Cloudflare R2
 
 **Date**: 2026-11-11
-**Status**: proposed
+**Status**: accepted
 **Deciders**: владелец, Проводник
 
 ## Context

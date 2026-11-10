@@ -1,7 +1,7 @@
 # ADR-0002: SQLite + FTS5 + Snowball; очередь задач в той же базе
 
 **Date**: 2026-11-11
-**Status**: proposed
+**Status**: accepted
 **Deciders**: владелец, Проводник
 
 ## Context
