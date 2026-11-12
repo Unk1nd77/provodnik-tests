@@ -1,0 +1,12 @@
+{
+  "name": "chitalka",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.js",
+    "db:local": "wrangler d1 migrations apply chitalka --local",
+    "password": "node set-password.mjs",
+    "password:local": "node set-password.mjs --local"
+  }
+}

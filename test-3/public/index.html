@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Читалка</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="login" hidden>
+      <h1>Читалка</h1>
+      <form id="login-form">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+        <p class="error" id="login-error" role="alert"></p>
+      </form>
+    </section>
+    <section id="reader" hidden>
+      <header class="top">
+        <h1>Читалка</h1>
+        <button type="button" id="logout" class="link">Выйти</button>
+      </header>
+      <p>Вы вошли.</p>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Настройки Cloudflare для читалки. Устройство — docs/product/03-stack.md.
+name = "chitalka"
+main = "src/index.js"
+compatibility_date = "2026-09-30"
+workers_dev = true
+
+# Страница, стили и код интерфейса. Данных в них нет.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# База D1. Настоящий database_id появится на шаге выкладки (wrangler d1 create).
+[[d1_databases]]
+binding = "DB"
+database_name = "chitalka"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Сбор лент: раз в минуту по 4 ленты (docs/adr/0002-collect-queue.md).
+[triggers]
+crons = ["* * * * *"]
