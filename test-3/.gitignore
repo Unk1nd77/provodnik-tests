@@ -1,0 +1,20 @@
+# служебное оболочки Проводника
+.claude/provodnik-state.json
+# зависимости и сборка
+node_modules/
+dist/
+.wrangler/
+# секреты
+.env
+.env.*
+.dev.vars
+*.pem
+# данные и логи
+*.sqlite
+*.sqlite3
+*.db
+*.log
+# система и редактор
+.DS_Store
+.vscode/
+.idea/
