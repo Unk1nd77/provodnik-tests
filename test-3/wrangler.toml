@@ -9,11 +9,11 @@ workers_dev = true
 directory = "./public"
 binding = "ASSETS"
 
-# База D1. Настоящий database_id появится на шаге выкладки (wrangler d1 create).
+# База D1 (создана 2026-11-12, регион WEUR). Номер базы — не секрет.
 [[d1_databases]]
 binding = "DB"
 database_name = "chitalka"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "09cab898-a1ba-4ed4-83da-c4e07dcd1f15"
 migrations_dir = "migrations"
 
 # Сбор лент: раз в минуту по 4 ленты (docs/adr/0002-collect-queue.md).
