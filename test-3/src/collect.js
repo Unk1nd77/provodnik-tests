@@ -3,7 +3,7 @@
 
 import { parseFeed, pickNew, safeUrl } from './parse.js';
 
-export const PER_RUN = 4;             // лент за один запуск
+export const PER_RUN = 1;             // лент за один запуск: на Cloudflare одна лента ≈9 мс CPU из 10 (замер вехи 1)
 export const INTERVAL = 30 * 60;      // секунд между проверками ленты
 export const FAIL_MARK = 3;           // ошибок подряд до пометки
 const MAX_BYTES = 2 * 1024 * 1024;

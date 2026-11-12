@@ -16,6 +16,6 @@ database_name = "chitalka"
 database_id = "09cab898-a1ba-4ed4-83da-c4e07dcd1f15"
 migrations_dir = "migrations"
 
-# Сбор лент: раз в минуту по 4 ленты (docs/adr/0002-collect-queue.md).
+# Сбор лент: раз в минуту по 1 ленте (docs/adr/0002-collect-queue.md).
 [triggers]
 crons = ["* * * * *"]
