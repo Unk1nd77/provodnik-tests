@@ -38,13 +38,65 @@ $('logout').addEventListener('click', async () => {
   show('login');
 });
 
+const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+// Только текст через textContent — разметка из лент в страницу не попадает.
+function articleItem(a) {
+  const li = document.createElement('li');
+  const title = document.createElement(a.link ? 'a' : 'span');
+  title.textContent = a.title;
+  if (a.link) {
+    title.href = a.link;
+    title.target = '_blank';
+    title.rel = 'noopener noreferrer';
+  }
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = `${a.feed_title} · ${dateFmt.format(new Date(a.published_at * 1000))}`;
+  li.append(title, meta);
+  if (a.snippet) {
+    const p = document.createElement('p');
+    p.className = 'snippet';
+    p.textContent = a.snippet;
+    li.append(p);
+  }
+  return li;
+}
+
+async function loadArticles() {
+  const { articles } = await api('/api/articles');
+  $('articles').replaceChildren(...articles.map(articleItem));
+  $('empty').hidden = articles.length > 0;
+}
+
+$('add-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = $('add-status');
+  status.className = 'note';
+  status.textContent = 'Добавляю…';
+  try {
+    const r = await api('/api/feeds', { method: 'POST', body: JSON.stringify({ url: $('feed-url').value }) });
+    status.textContent = `Добавлено: «${r.title}», статей: ${r.added}.`;
+    $('feed-url').value = '';
+    await loadArticles();
+  } catch (err) {
+    status.className = 'note error';
+    status.textContent = err.message;
+  }
+});
+
 async function start() {
   try {
     await api('/api/me');
-    show('reader');
   } catch {
     show('login');
+    return;
   }
+  show('reader');
+  await loadArticles().catch((err) => {
+    $('empty').hidden = false;
+    $('empty').textContent = err.message;
+  });
 }
 
 start();

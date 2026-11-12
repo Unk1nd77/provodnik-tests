@@ -23,7 +23,16 @@
         <h1>Читалка</h1>
         <button type="button" id="logout" class="link">Выйти</button>
       </header>
-      <p>Вы вошли.</p>
+      <form id="add-form" class="add">
+        <label for="feed-url">Добавить ленту — ссылка на RSS или Atom</label>
+        <div class="row">
+          <input id="feed-url" type="url" inputmode="url" placeholder="https://example.com/feed" required>
+          <button type="submit">Добавить</button>
+        </div>
+        <p class="note" id="add-status" role="status"></p>
+      </form>
+      <ul id="articles" class="articles"></ul>
+      <p class="note" id="empty" hidden>Новых статей нет.</p>
     </section>
   </main>
   <script src="/app.js" type="module"></script>
