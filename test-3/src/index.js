@@ -94,9 +94,9 @@ async function login(request, env) {
   if (!(await guardAllows(env.DB, ip, now))) {
     return json({ error: 'Слишком много неудачных попыток. Попробуйте позже.' }, 429);
   }
-  let password = '';
+  let password;
   try {
-    ({ password } = await request.json());
+    password = (await request.json())?.password;
   } catch {
     return json({ error: 'Неверный запрос' }, 400);
   }

@@ -84,3 +84,9 @@ test('дата из будущего не опережает «сейчас»', 
   const r = pickNew([item('f', NOW + 86400)], { last_key: null, newest_at: null }, NOW);
   assert.equal(r.fresh[0].publishedAt, NOW);
 });
+
+test('записи без дат: прошлой верхней в ленте нет — берём всё (дубли отсечёт база)', () => {
+  const feed = { last_key: 'gone', newest_at: null };
+  const r = pickNew([item('c', null), item('b', null)], feed, NOW);
+  assert.deepEqual(r.fresh.map((x) => x.key), ['c', 'b']);
+});

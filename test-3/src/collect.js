@@ -9,13 +9,13 @@ export const FAIL_MARK = 3;           // ошибок подряд до поме
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 15_000;
 const FIRST_LOAD = 10;
-const ROWS_PER_INSERT = 10;           // 7 параметров на строку; в D1 до 100 параметров на запрос
+const ROWS_PER_INSERT = 10;           // 6 параметров на строку; в D1 до 100 параметров на запрос
 const UA = 'Chitalka/1.0 (personal RSS reader)';
 
 export class FeedError extends Error {}
 
 function charsetOf(contentType, firstBytes) {
-  const fromHeader = /charset=([\w-]+)/i.exec(contentType || '');
+  const fromHeader = /charset="?([\w-]+)/i.exec(contentType || '');
   if (fromHeader) return fromHeader[1];
   const decl = /<\?xml[^>]*encoding=["']([\w-]+)["']/i.exec(String.fromCharCode(...firstBytes));
   return decl ? decl[1] : 'utf-8';
@@ -79,16 +79,19 @@ export async function download(url, { etag, lastModified } = {}) {
   };
 }
 
-async function insertArticles(db, feedId, articles) {
+// Запросы на запись статей; выполняются вместе с обновлением ленты одним batch (всё или ничего).
+function articleStatements(db, feedId, articles) {
+  const out = [];
   for (let i = 0; i < articles.length; i += ROWS_PER_INSERT) {
     const part = articles.slice(i, i + ROWS_PER_INSERT);
     const values = part.map(() => '(?, ?, ?, ?, ?, ?, 0)').join(', ');
     const params = part.flatMap((a) => [feedId, a.key, a.title, a.link, a.snippet, a.publishedAt]);
-    await db
-      .prepare(`INSERT OR IGNORE INTO articles (feed_id, key, title, link, snippet, published_at, is_read) VALUES ${values}`)
-      .bind(...params)
-      .run();
+    out.push(
+      db.prepare(`INSERT OR IGNORE INTO articles (feed_id, key, title, link, snippet, published_at, is_read) VALUES ${values}`)
+        .bind(...params),
+    );
   }
+  return out;
 }
 
 // Добавить ленту по прямой ссылке. Ленту по адресу сайта ищет веха 3.
@@ -103,14 +106,18 @@ export async function addFeed(env, rawUrl, now) {
   if (!feed) throw new FeedError('По этой ссылке нет RSS- или Atom-ленты');
 
   const { fresh, lastKey, newestAt } = pickNew(feed.items, { last_key: null, newest_at: null }, now, FIRST_LOAD);
+  // Сначала лента без last_key/newest_at: если статьи не запишутся, следующая проверка снова будет первой загрузкой.
   const row = await env.DB
     .prepare(
-      `INSERT INTO feeds (url, site_url, title, next_check_at, etag, last_modified, last_key, newest_at, last_ok_at, created_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9) RETURNING id`,
+      `INSERT INTO feeds (url, site_url, title, next_check_at, etag, last_modified, last_ok_at, created_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7) RETURNING id`,
     )
-    .bind(url, feed.siteUrl, feed.title, now + INTERVAL, got.etag, got.lastModified, lastKey, newestAt, now)
+    .bind(url, feed.siteUrl, feed.title, now + INTERVAL, got.etag, got.lastModified, now)
     .first();
-  await insertArticles(env.DB, row.id, fresh);
+  await env.DB.batch([
+    ...articleStatements(env.DB, row.id, fresh),
+    env.DB.prepare('UPDATE feeds SET last_key = ?2, newest_at = ?3 WHERE id = ?1').bind(row.id, lastKey, newestAt),
+  ]);
   return { id: row.id, title: feed.title, added: fresh.length };
 }
 
@@ -131,14 +138,15 @@ export async function checkFeed(env, feed, now) {
     const parsed = parseFeed(got.text, feed.url);
     if (!parsed) throw new FeedError('По ссылке больше нет ленты');
     const { fresh, lastKey, newestAt } = pickNew(parsed.items, feed, now, FIRST_LOAD);
-    await insertArticles(env.DB, feed.id, fresh);
-    await env.DB
-      .prepare(
-        `UPDATE feeds SET fail_count = 0, last_error = NULL, last_ok_at = ?2, etag = ?3, last_modified = ?4,
-           last_key = ?5, newest_at = ?6 WHERE id = ?1`,
-      )
-      .bind(feed.id, now, got.etag, got.lastModified, lastKey, newestAt)
-      .run();
+    await env.DB.batch([
+      ...articleStatements(env.DB, feed.id, fresh),
+      env.DB
+        .prepare(
+          `UPDATE feeds SET fail_count = 0, last_error = NULL, last_ok_at = ?2, etag = ?3, last_modified = ?4,
+             last_key = ?5, newest_at = ?6 WHERE id = ?1`,
+        )
+        .bind(feed.id, now, got.etag, got.lastModified, lastKey, newestAt),
+    ]);
     return { id: feed.id, added: fresh.length };
   } catch (err) {
     const message = err instanceof FeedError ? err.message : 'Не удалось разобрать ленту';
@@ -155,6 +163,14 @@ export async function collectDue(env, now) {
     .bind(now, PER_RUN)
     .all();
   const report = [];
-  for (const feed of results) report.push(await checkFeed(env, feed, now));
+  for (const feed of results) {
+    try {
+      report.push(await checkFeed(env, feed, now));
+    } catch (err) {
+      // Сбой базы при записи ошибки — не повод бросать остальные ленты запуска.
+      console.error('collect', feed.id, err);
+      report.push({ id: feed.id, error: 'сбой записи' });
+    }
+  }
   return report;
 }

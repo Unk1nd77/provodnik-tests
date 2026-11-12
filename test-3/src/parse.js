@@ -153,9 +153,12 @@ export function pickNew(items, feed, now, firstLoad = 10, maxNew = 50) {
       .sort((a, b) => (b.d ?? -Infinity) - (a.d ?? -Infinity) || a.i - b.i)
       .slice(0, firstLoad);
   } else {
+    // Записи с датой старше прошлой самой свежей не берём (сознательно, ADR 0002).
+    // Без дат: всё, что выше прошлой верхней записи; если её в ленте уже нет — всё подряд,
+    // дубли отсечёт UNIQUE(feed_id, key).
     const idx = norm.findIndex((x) => x.key === feed.last_key);
     fresh = norm.filter((x) =>
-      x.d != null && feed.newest_at != null ? x.d > feed.newest_at : idx > 0 && x.i < idx,
+      x.d != null && feed.newest_at != null ? x.d > feed.newest_at : idx === -1 || x.i < idx,
     ).slice(0, maxNew);
   }
   return {
