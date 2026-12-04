@@ -1,0 +1,34 @@
+# Секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Данные сервиса: базы, сохранённые копии страниц, загрузки, бэкапы
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+uploads/
+backups/
+
+# Сборка и зависимости (уточню под стек на фазе технологий)
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+
+# Логи
+*.log
+logs/
+
+# Система и редакторы
+.DS_Store
+.idea/
+.vscode/
+*.swp
