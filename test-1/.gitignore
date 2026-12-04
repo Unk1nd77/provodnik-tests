@@ -1,0 +1,32 @@
+# Секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Данные
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+backups/
+
+# Сборка и зависимости
+node_modules/
+dist/
+build/
+target/
+bin/
+vendor/
+
+# Логи
+*.log
+logs/
+
+# Система и редакторы
+.DS_Store
+.idea/
+.vscode/
+*.swp
