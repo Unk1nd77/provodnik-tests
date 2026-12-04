@@ -1,0 +1,8 @@
+# Мусор системы и редакторов
+.DS_Store
+
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
