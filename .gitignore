@@ -6,3 +6,4 @@
 .env.*
 !.env.example
 .claude/settings.local.json
+provodnik-state.json
