@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title type="text">Atom-блог</title>
+  <link rel="self" href="https://atom.example/feed.xml"/>
+  <link href="https://atom.example/"/>
+  <entry>
+    <title>Запись без даты</title>
+    <link rel="alternate" href="https://atom.example/b"/>
+    <id>tag:atom.example,2026:b</id>
+    <summary>Кратко</summary>
+  </entry>
+  <entry>
+    <title>Запись с датой</title>
+    <link rel="edit" href="https://atom.example/edit/a"/>
+    <link href="https://atom.example/a"/>
+    <id>tag:atom.example,2026:a</id>
+    <updated>2026-11-01T08:00:00Z</updated>
+  </entry>
+</feed>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Читалка</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="login" hidden>
+      <h1>Читалка</h1>
+      <form id="login-form">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+        <p class="error" id="login-error" role="alert"></p>
+      </form>
+    </section>
+    <section id="reader" hidden>
+      <header class="top">
+        <h1>Читалка</h1>
+        <button type="button" id="logout" class="link">Выйти</button>
+      </header>
+      <form id="add-form" class="add">
+        <label for="feed-url">Добавить ленту — ссылка на RSS или Atom</label>
+        <div class="row">
+          <input id="feed-url" type="url" inputmode="url" placeholder="https://example.com/feed" required>
+          <button type="submit">Добавить</button>
+        </div>
+        <p class="note" id="add-status" role="status"></p>
+      </form>
+      <ul id="articles" class="articles"></ul>
+      <p class="note" id="empty" hidden>Новых статей нет.</p>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
